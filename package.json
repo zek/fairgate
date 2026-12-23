@@ -1,6 +1,6 @@
 {
   "name": "fairgate",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Privacy-preserving mobile app attestation, AI budgets, and abuse controls for Workers, Node, and Bun",
   "keywords": [
     "app-attest",
@@ -67,7 +67,9 @@
   },
   "packageManager": "bun@1.4.5",
   "dependencies": {
+    "@peculiar/asn1-schema": "^3.2.0",
     "@peculiar/x509": "^3.1.0",
+    "asn1js": "^4.1.0",
     "cborg": "^7.0.1",
     "jose": "^6.3.1",
     "reflect-metadata": "^0.2.2",
