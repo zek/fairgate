@@ -46,6 +46,7 @@ try {
   await runs("node", $`node main.js`);
   await runs("bun", $`bun main.js`);
   await runs("deno", $`deno run --node-modules-dir=manual --allow-env main.js`);
+  await loadsEveryTime(100);
 
   step("workerd and D1, without nodejs_compat");
   await runsOnWorkerd(vectors);
@@ -95,6 +96,19 @@ async function runs(name: string, command: ReturnType<typeof $>) {
   const output = await command.cwd(project).text();
   if (output.trim() !== "ok") throw new Error(`${name}: ${output}`);
   console.log(`${name}: ok`);
+}
+
+/** Bun can run CommonJS dependencies in another order from one start to the next. */
+async function loadsEveryTime(starts: number): Promise<void> {
+  const parallel = Math.max(2, navigator.hardwareConcurrency - 1);
+  let left = starts;
+  const worker = async () => {
+    while (left-- > 0) {
+      await $`bun -e ${'await import("fairgate/attest")'}`.cwd(project).quiet();
+    }
+  };
+  await Promise.all(Array.from({ length: parallel }, worker));
+  console.log(`bun: ${starts} fresh starts ok`);
 }
 
 async function runsOnWorkerd(body: unknown): Promise<void> {

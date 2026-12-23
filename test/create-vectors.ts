@@ -1,3 +1,5 @@
+// Before @peculiar/x509, which cannot load without it.
+import "reflect-metadata";
 import { Extension } from "@peculiar/x509";
 import { CompactSign, exportPKCS8, generateKeyPair } from "jose";
 import { toBase64 } from "../src/internal/bytes.js";

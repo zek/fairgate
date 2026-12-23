@@ -1,3 +1,5 @@
+// Before @peculiar/x509, which cannot load without it.
+import "reflect-metadata";
 import { beforeAll, describe, expect, test } from "bun:test";
 import {
   ExtendedKeyUsageExtension,
