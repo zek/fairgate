@@ -1,0 +1,83 @@
+{
+  "name": "fairgate",
+  "version": "0.1.0",
+  "description": "Privacy-preserving mobile app attestation, AI budgets, and abuse controls for Workers, Node, and Bun",
+  "keywords": [
+    "app-attest",
+    "play-integrity",
+    "storekit",
+    "device-attestation",
+    "ai-quota",
+    "rate-limit",
+    "abuse-prevention",
+    "privacy",
+    "cloudflare-workers",
+    "d1"
+  ],
+  "homepage": "https://github.com/zek/fairgate#readme",
+  "bugs": "https://github.com/zek/fairgate/issues",
+  "license": "MIT",
+  "author": "Zek",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zek/fairgate.git"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "NOTICE"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/internal/x509.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./attest": {
+      "types": "./dist/attest/index.d.ts",
+      "default": "./dist/attest/index.js"
+    },
+    "./identity": {
+      "types": "./dist/identity/index.d.ts",
+      "default": "./dist/identity/index.js"
+    },
+    "./quota": {
+      "types": "./dist/quota/index.d.ts",
+      "default": "./dist/quota/index.js"
+    },
+    "./safety": {
+      "types": "./dist/safety/index.d.ts",
+      "default": "./dist/safety/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "fmt": "bun fmt --no-script",
+    "check": "bun check --no-script",
+    "test": "bun test",
+    "build": "bun scripts/build.ts",
+    "verify": "bun scripts/verify-package.ts",
+    "prepack": "bun run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "bun@1.4.5",
+  "dependencies": {
+    "@peculiar/x509": "^3.1.0",
+    "cborg": "^7.0.1",
+    "jose": "^6.3.1",
+    "reflect-metadata": "^0.2.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/bun": "^1.5.0",
+    "miniflare": "^5.20261217.1",
+    "publint": "^0.3.25",
+    "typescript": "^7.1.2"
+  }
+}
